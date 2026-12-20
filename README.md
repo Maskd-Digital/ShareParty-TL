@@ -8,6 +8,7 @@ A standalone site that shows a toy's journey between families. Scan the lid QR c
 src/
   app/                        Next.js App Router
     (public)/                 Public pages: approved content only
+      _landing/               Landing page, disabled and out of scope for now
       toy/[code]/             Toy page that the QR code opens
         log/                  Enter the Toy ID to log the toy (the first log starts the journey)
         message/              Leave a message
@@ -18,6 +19,7 @@ src/
       staff/moderation/       Message approval queue
   components/
     ui/                       Headless primitives styled with brand tokens
+    shell/                    Site chrome: test banner, header, logo, footer
     passport/                 Shared passport components (timeline, message card, ...)
   lib/                        Server-side code (`import 'server-only'`)
     data/                     Data access layer: one module per domain, returns DTOs

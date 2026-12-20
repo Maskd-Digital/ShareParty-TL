@@ -16,6 +16,8 @@
   --sp-font-body: var(--font-lato), system-ui, sans-serif;
   --sp-radius: 8px;
   --sp-radius-panel: 20px;
+  /* Primary hover: Forest darkened 8% toward Ink. */
+  --sp-forest-hover: color-mix(in srgb, var(--sp-forest) 92%, var(--sp-ink));
 }
 
 /* Only the brand palette is available as Tailwind colours. */
@@ -31,18 +33,63 @@
   --color-white: var(--sp-white);
   --color-ink: var(--sp-ink);
   --color-line: var(--sp-line);
+  --color-forest-hover: var(--sp-forest-hover);
   --color-transparent: transparent;
   --color-current: currentColor;
+
   --font-display: var(--sp-font-display);
   --font-sans: var(--sp-font-body);
+
   --radius-sp: var(--sp-radius);
   --radius-panel: var(--sp-radius-panel);
+
+  /* Type scale from the design guide: size / line height. */
+  --text-*: initial;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-section: 1.375rem;
+  --text-section--line-height: 1.75rem;
+  --text-title: 1.75rem;
+  --text-title--line-height: 2rem;
+  --text-display: 2.25rem;
+  --text-display--line-height: 2.5rem;
+
+  /* Breakpoints: large phone 640, desktop 960, wide staff 1200. */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 60rem;
+  --breakpoint-lg: 75rem;
+
+  /* Content widths: family column and wide page. */
+  --container-family: 27.5rem;
+  --container-wide: 70rem;
+}
+
+/* Small caps label, e.g. TOY ID. */
+@utility caps-label {
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 body {
   background: var(--sp-paper);
   color: var(--sp-ink);
   font-family: var(--sp-font-body);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+/* Visible focus on every interactive element. */
+:focus-visible {
+  outline: 2px solid var(--sp-forest);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -4,6 +4,7 @@
 A standalone "toy passport" site for ShareParty, a toy company with about 500 toy types whose toys are passed between families. Each toy carries a lid sticker with a QR code and a printed Toy ID. The site shows the toy's journey and the owners' messages. It is built by Mask'd Studio.
 
 - **Scope:** the passport site only. The Shopify store is separate and there is no Shopify integration or development.
+- **Landing page (`/`):** out of scope for now. The built page is parked in `src/app/(public)/_landing/` and not routed; families enter through the QR link `/toy/[code]`.
 - **Plan:** 224 h = 2 developers x 14 working days x 8 h.
 - **Workstreams:** discovery and data model, backend/DB/API, QR and unit-ID pipeline, passport page and timeline, pass-on flow, moderation dashboard, hosting, QA/security/privacy, launch and training.
 
