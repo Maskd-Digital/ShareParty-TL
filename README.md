@@ -38,6 +38,13 @@ Route components, Server Actions and tests live with their route. Code shared be
 
 Next.js 16.5 (App Router, Cache Components on), TypeScript strict, Tailwind v4 restricted to brand tokens. Node 20.9 or later.
 
+Create `.env.local` with the Supabase project URL and publishable key (Supabase dashboard → Connect):
+
+```sh
+NEXT_PUBLIC_SUPABASE_URL=...
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=...
+```
+
 ```sh
 npm install        # install dependencies
 npm run dev        # dev server (Turbopack) at http://localhost:3000

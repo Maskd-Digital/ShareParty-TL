@@ -19,7 +19,8 @@ A standalone "toy passport" site for ShareParty, a toy company with about 500 to
 - Next.js (App Router), TypeScript strict, Node 20.9+. Follow the `nextjs-engineering` skill.
 - UI work: follow the `design-guide-sp` skill (Forest #18423B, Mustard #E1AD53, Paper #F5F5ED, Yeseva One headings, Lato body). No generic UI-kit look: use headless primitives with brand tokens.
 - Before using a Next.js API you are unsure about, read `node_modules/next/dist/docs/`.
-- Database, auth and hosting choices: not confirmed. Ask before introducing one.
+- Database and auth: Supabase (Postgres, Supabase Auth for staff). Clients are in `src/lib/supabase/` (`server.ts` for server code, `client.ts` for Client Components); `src/proxy.ts` refreshes sessions on `/staff` routes only. Protect every table with Row Level Security: the publishable key is public.
+- Hosting: not confirmed. Ask before choosing.
 
 ## Domain rules
 - Toy ID is the key for logging a toy. Validate its format and existence on the server, rate-limit attempts, and never reveal whether other IDs exist.
