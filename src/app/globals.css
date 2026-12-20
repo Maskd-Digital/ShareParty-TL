@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Brand tokens from the design-guide-sp skill. */
+:root {
+  --sp-forest: #18423b;
+  --sp-moss: #4b696d;
+  --sp-mustard: #e1ad53;
+  --sp-rust: #a2472e;
+  --sp-salmon: #ce8d70;
+  --sp-lilac: #ded5f4;
+  --sp-paper: #f5f5ed;
+  --sp-white: #ffffff;
+  --sp-ink: #11110f;
+  --sp-line: color-mix(in srgb, var(--sp-forest) 15%, var(--sp-paper));
+  --sp-font-display: var(--font-yeseva-one), Georgia, serif;
+  --sp-font-body: var(--font-lato), system-ui, sans-serif;
+  --sp-radius: 8px;
+  --sp-radius-panel: 20px;
+}
+
+/* Only the brand palette is available as Tailwind colours. */
+@theme inline {
+  --color-*: initial;
+  --color-forest: var(--sp-forest);
+  --color-moss: var(--sp-moss);
+  --color-mustard: var(--sp-mustard);
+  --color-rust: var(--sp-rust);
+  --color-salmon: var(--sp-salmon);
+  --color-lilac: var(--sp-lilac);
+  --color-paper: var(--sp-paper);
+  --color-white: var(--sp-white);
+  --color-ink: var(--sp-ink);
+  --color-line: var(--sp-line);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --font-display: var(--sp-font-display);
+  --font-sans: var(--sp-font-body);
+  --radius-sp: var(--sp-radius);
+  --radius-panel: var(--sp-radius-panel);
+}
+
+body {
+  background: var(--sp-paper);
+  color: var(--sp-ink);
+  font-family: var(--sp-font-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
