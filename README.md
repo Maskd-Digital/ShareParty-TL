@@ -19,7 +19,7 @@ src/
       staff/moderation/       Message approval queue
   components/
     ui/                       Headless primitives styled with brand tokens
-    shell/                    Site chrome: test banner, header, logo, footer
+    shell/                    Site chrome: passport banner, header, logo, footer
     passport/                 Shared passport components (timeline, message card, ...)
   lib/                        Server-side code (`import 'server-only'`)
     data/                     Data access layer: one module per domain, returns DTOs
