@@ -14,11 +14,18 @@ export type Owner = {
   month: string; // YYYY-MM
 };
 
-/** An approved written message. Pending messages never reach public pages. */
-export type Message = Owner & {
-  id: string;
-  text: string;
-};
+export type MessageContent =
+  | { kind: "written"; text: string }
+  | {
+      kind: "voice";
+      audioSrc: string; // checks approval on every play; never a storage link
+      seconds: number;
+      peaks: number[]; // waveform bars, 0 to 100
+      transcript: string | null; // null only in the family's own preview
+    };
+
+/** An approved message. Pending messages never reach public pages. */
+export type Message = Owner & { id: string } & MessageContent;
 
 /** Public view of one toy unit, as shown on the toy page. */
 export type ToyPassport = {
@@ -40,7 +47,7 @@ const LATEST_MESSAGES = 10;
 const TOY_SELECT =
   "toy_types!inner(name, kind, pieces, age_min, sku, story, image_path, image_alt)," +
   "toy_logs(first_name, town, logged_at, status)," +
-  "messages(id, first_name, town, body, created_at, status)";
+  "messages(id, first_name, town, kind, body, voice_seconds, voice_peaks, transcript, created_at, status)";
 
 /** Looks up a toy by the code in its QR link. Returns null if unknown. */
 export async function getToyPassport(code: string): Promise<ToyPassport | null> {
@@ -65,7 +72,7 @@ export async function getToyPassport(code: string): Promise<ToyPassport | null> 
   if (error) throw new Error(`Toy lookup failed: ${error.code}`);
   if (!data) return null;
 
-  return toPassport(data);
+  return toPassport(code, data);
 }
 
 /**
@@ -117,7 +124,7 @@ export async function logToy({ code, toyId, firstName, town, passHash }: NewLog)
 }
 
 // Rows arrive untyped from PostgREST; check the shape before trusting it.
-function toPassport(row: unknown): ToyPassport {
+function toPassport(code: string, row: unknown): ToyPassport {
   const r = row as {
     toy_types: {
       name: string;
@@ -130,7 +137,7 @@ function toPassport(row: unknown): ToyPassport {
       image_alt: string | null;
     };
     toy_logs: { first_name: string; town: string | null; logged_at: string }[];
-    messages: { id: number; first_name: string; town: string | null; body: string; created_at: string }[];
+    messages: MessageRow[];
   };
   const type = r.toy_types;
 
@@ -156,7 +163,30 @@ function toPassport(row: unknown): ToyPassport {
       firstName: message.first_name,
       town: message.town,
       month: message.created_at.slice(0, 7),
-      text: message.body,
+      ...toContent(code, message),
     })),
+  };
+}
+
+type MessageRow = {
+  id: number;
+  first_name: string;
+  town: string | null;
+  kind: "written" | "voice";
+  body: string | null;
+  voice_seconds: number | null;
+  voice_peaks: number[] | null;
+  transcript: string | null;
+  created_at: string;
+};
+
+function toContent(code: string, message: MessageRow): MessageContent {
+  if (message.kind !== "voice") return { kind: "written", text: message.body ?? "" };
+  return {
+    kind: "voice",
+    audioSrc: `/toy/${code}/voice/${message.id}`,
+    seconds: message.voice_seconds ?? 0,
+    peaks: message.voice_peaks ?? [],
+    transcript: message.transcript,
   };
 }

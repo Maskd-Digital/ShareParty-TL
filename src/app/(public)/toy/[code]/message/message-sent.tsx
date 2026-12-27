@@ -7,16 +7,17 @@ import { DrawLine, SPARKLE } from "@/components/motion/doodles";
 import { DrawIn } from "@/components/motion/draw-in";
 import { MessageCard } from "@/components/passport/message-card";
 import { ButtonLink } from "@/components/ui/button";
+import type { MessageContent } from "@/lib/data/toys";
 
 type MessageSentProps = {
   code: string;
   firstName: string;
   town: string | null;
-  body: string;
+  content: MessageContent;
 };
 
 /** Thanks, a preview of the message waiting for review, then on to pass it on. */
-export function MessageSent({ code, firstName, town, body }: MessageSentProps) {
+export function MessageSent({ code, firstName, town, content }: MessageSentProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => headingRef.current?.focus(), []);
 
@@ -48,12 +49,12 @@ export function MessageSent({ code, firstName, town, body }: MessageSentProps) {
         Thanks, {firstName}.
       </h2>
       <p className="mx-auto mt-4 max-w-[40ch]">
-        Your message is with our team. Once they&rsquo;ve checked it, the next family can read it on
-        the toy&rsquo;s page.
+        Your message is with our team. Once they&rsquo;ve checked it, the next family can{" "}
+        {content.kind === "voice" ? "hear" : "read"} it on the toy&rsquo;s page.
       </p>
 
       <div className="mt-6 text-left">
-        <MessageCard message={{ id: "preview", firstName, town, month, text: body }} pending />
+        <MessageCard message={{ id: "preview", firstName, town, month, ...content }} pending />
       </div>
 
       <div className="mt-8 flex flex-col items-center gap-4">

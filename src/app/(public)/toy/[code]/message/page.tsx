@@ -11,7 +11,7 @@ import { readMessagePass } from "@/lib/security/message-pass";
 import { MessageDoodle } from "./message-doodle";
 import { MessageForm } from "./message-form";
 
-// Step 2 of 3: a written message for the next family, held for staff review.
+// Step 2 of 3: a voice or written message for the next family, held for staff review.
 export default function MessagePage({ params }: PageProps<"/toy/[code]/message">) {
   return (
     <Container size="family">
@@ -48,8 +48,8 @@ async function MessageContent({ params }: { params: Promise<{ code: string }> })
         <MessageDoodle className="w-20 shrink-0" />
       </div>
       <p className="mt-4">
-        {toy.name} carries every family&rsquo;s words to the next one. Tell them what you loved, or
-        a tip for the tricky part.
+        {toy.name} carries every family&rsquo;s words to the next one. Say it out loud or write
+        it down: what you loved, or a tip for the tricky part.
       </p>
 
       <div className="mt-8">
