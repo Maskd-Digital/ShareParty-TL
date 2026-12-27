@@ -28,6 +28,7 @@ src/
     validation/               Input schemas (Toy ID, messages, forms)
     security/                 Rate limiting and sanitising
   styles/                     Global CSS and brand tokens
+public/brand/                 Logo and favicon marks
 public/images/                Static images
 supabase/migrations/          Versioned migrations (Supabase CLI)
 supabase/rollbacks/           One rollback script per migration

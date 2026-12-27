@@ -1,14 +1,18 @@
+import Image from "next/image";
 import Link from "next/link";
 
-/**
- * TEMPORARY: the brand guide requires the real logo file (horizontal lockup).
- * Swap this wordmark for <Image src="/brand/logo-horizontal.svg"> once the
- * brand pack is in public/brand.
- */
+/** The brand's horizontal logo, linked home. 24px tall is its minimum size. */
 export function Logo() {
   return (
-    <Link href="/" className="font-display text-section text-ink">
-      ShareParty
+    <Link href="/" className="inline-flex min-h-12 shrink-0 items-center">
+      <Image
+        src="/brand/logo-horizontal.svg"
+        alt="ShareParty"
+        width={1061}
+        height={172}
+        loading="eager"
+        className="h-6 w-auto md:h-8"
+      />
     </Link>
   );
 }
