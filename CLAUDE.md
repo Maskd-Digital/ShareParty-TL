@@ -11,7 +11,7 @@ A standalone "toy passport" site for ShareParty, a toy company with about 500 to
 ## User flow (do not change without asking)
 1. Scan the QR code. It opens the public toy page.
 2. Enter the Toy ID printed on the sticker to log the toy. The first log starts its journey.
-3. Leave a message (text, plus recorded audio if the design guide specifies it).
+3. Leave a message: a voice note (up to 60 seconds) or written words.
 4. The journey page shows the timeline of owners and their messages.
 5. Pass it on to the next family.
 6. Staff approve every message before it is public (moderation queue).
@@ -28,10 +28,11 @@ A standalone "toy passport" site for ShareParty, a toy company with about 500 to
 - The Toy ID is the unit's six-character unique ID (e.g. K7M4XP; no 0, 1, I, L or O), never the SKU, which all units of a product share. Real Toy IDs stay out of git (`scripts/toys/build-import.mjs` turns the unit list into import SQL).
 - Toy ID is the key for logging a toy. Validate its format and existence on the server, rate-limit attempts, and never reveal whether other IDs exist.
 - Messages are untrusted user content: sanitise, length-limit, and keep them hidden until approved.
-- Posting a message needs proof of the toy: either the one-time message pass a successful log issues (httpOnly cookie scoped to the toy, hash stored on the log for 24 hours, spent on use; `src/lib/security/message-pass.ts`) or the Toy ID again. Messages are written only until the client confirms audio; `messages.kind` leaves room for voice.
+- Posting a message needs proof of the toy: either the one-time message pass a successful log issues (httpOnly cookie scoped to the toy, hash stored on the log for 24 hours, spent on use; `src/lib/security/message-pass.ts`) or the Toy ID again. One message per family: voice or written.
+- Voice notes sit in the private `voice-notes` bucket and play only through routes that check approval (public) or staff rights (`/staff/voice`). Never put a storage link in a page or a cached DTO. A voice note needs a staff-typed transcript before it can be approved. See `docs/decisions/0001-voice-notes.md`.
 - Family names from logs are also held for review: public pages show approved logs only.
 - Journey data is personal. Show first names or initials only, never addresses or contact details. Collect the minimum, and check Sri Lanka PDPA and any other market's rules before launch.
-- Public pages show approved content only. Staff pages require authentication and role checks on every action.
+- Public pages show approved content only. Staff pages require authentication and role checks on every action: staff data functions start with `requireStaff()` (`src/lib/auth/staff.ts`), and staff are rows in `staff_members`.
 
 ## Working agreements
 - Read the code before changing it. Make the smallest change that solves the task and match existing patterns.
@@ -58,9 +59,10 @@ npm run lint       # ESLint
 npm run typecheck  # generate route types, then tsc --noEmit
 npm run build      # production build
 npm start          # serve the production build
+npm test           # unit tests (Vitest)
+npm run test:db    # database tests, against the local Supabase only (supabase start)
 supabase db push   # apply supabase/migrations to the linked project
 ```
-Not set up yet: tests (no test runner chosen).
 
 ## Open items
-Confirm with the client: moderation SLA, audio recording yes or no, ages and names of the 48, 100 and cube toys, languages (English, Sinhala, Tamil), data retention, and the domain and hosting.
+Confirm with the client: moderation SLA, consent wording for children's voices, ages and names of the 48, 100 and cube toys, languages (English, Sinhala, Tamil), data retention (recordings included), and the domain and hosting.

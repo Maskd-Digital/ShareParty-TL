@@ -12,12 +12,14 @@ src/
       privacy/                Privacy summary (placeholder until the full policy)
       toy/[code]/             Toy page that the QR code opens
         log/                  Enter the Toy ID to log the toy (the first log starts the journey)
-        message/              Leave a message
+        message/              Leave a voice or written message
+        voice/[messageId]/    Plays an approved voice note
         journey/              Timeline of owners and messages
         pass-on/              Hand the toy to the next family
     (staff)/                  Staff pages: authenticated, role-checked
       staff/login/
-      staff/moderation/       Message approval queue
+      staff/moderation/       Approval queue: names, written messages, voice notes
+      staff/voice/            Plays any voice note, for staff
   components/
     ui/                       Headless primitives styled with brand tokens
     shell/                    Site chrome: passport banner, header, logo, footer
@@ -35,6 +37,7 @@ supabase/rollbacks/           One rollback script per migration
 supabase/seed.sql             Sample toys for local development only
 scripts/toys/                 Turns the client's unit list into the import SQL
 scripts/qr/                   QR code and unit ID generation
+tests/db/                     Database tests
 tests/e2e/                    End-to-end flow tests (unit tests sit next to the code)
 docs/decisions/               Decision records
 ```
@@ -53,9 +56,19 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=...
 SUPABASE_SECRET_KEY=...   # server only: the data layer reads and writes the toy tables with it
 ```
 
+### Staff
+
+Staff sign in at `/staff/login`. In the Supabase dashboard, turn off "Allow new users to sign up" (Authentication settings), create each person's account under Authentication → Users, then make it staff in the SQL editor:
+
+```sql
+insert into public.staff_members (user_id) select id from auth.users where email = '...';
+```
+
+Delete that row to remove their access at once.
+
 ### Database
 
-The toy tables (`toy_types`, `toys`, `toy_logs`) have Row Level Security on and no public policies: only this server, using the secret key, can read or write them. To apply the migrations to the linked project:
+The toy tables (`toy_types`, `toys`, `toy_logs`, `messages`) and `staff_members` have Row Level Security on and no public policies: only this server, using the secret key, can read or write them. To apply the migrations to the linked project:
 
 ```sh
 supabase link --project-ref <ref>
@@ -80,5 +93,8 @@ npm run lint       # ESLint
 npm run typecheck  # generate route types, then tsc --noEmit
 npm run build      # production build
 npm start          # serve the production build
+npm test           # unit tests
+npm run test:db    # database tests, against the local Supabase only
 ```
-Not set up yet: tests (no test runner chosen).
+
+The database tests need Docker and `supabase start`. Phones only allow the microphone over HTTPS, so to try recording on one, run `npx next dev --experimental-https` and open the computer's network address.

@@ -15,7 +15,8 @@ const SECTIONS = [
     items: [
       "Your first name, and your town if you add it, when you log a toy.",
       "The month you logged it.",
-      "The message you leave for the next family.",
+      "The message you leave for the next family: your written words, or a voice recording of up to 60 seconds.",
+      "For a recording, the words in it, typed out by our team so everyone can read them.",
     ],
   },
   {
@@ -25,8 +26,8 @@ const SECTIONS = [
   {
     title: "Who can see it",
     items: [
-      "Our team checks every name and message before it appears.",
-      "Once approved, your first name, town, month and message can be seen by anyone who scans this toy's QR code.",
+      "Our team checks every name and message, and listens to every recording, before it appears.",
+      "Once approved, your first name, town, month and message (recordings included) can be seen or heard by anyone who scans this toy's QR code.",
     ],
   },
   {
