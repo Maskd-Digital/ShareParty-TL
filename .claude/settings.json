@@ -1,0 +1,5 @@
+{
+  "enabledPlugins": {
+    "ui-motion-kit@anthropic-plugin-directory": true
+  }
+}

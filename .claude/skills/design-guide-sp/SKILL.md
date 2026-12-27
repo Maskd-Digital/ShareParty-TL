@@ -99,7 +99,7 @@ For page layouts and wireframes, the grid, the full component inventory (core vs
 
 Build these from the toy and its lid sticker, they are what makes the site recognisably ShareParty. Use headless primitives (Radix, React Aria, Base UI) for behaviour and accessibility, and style them with the tokens.
 
-- **Test banner**: Forest strip, Paper text, 12px bold label plus one line ("Messages are shared with anyone holding this QR code").
+- **Passport banner**: Forest strip, Paper text, 12px bold caps label plus one line, on every family page: "SHARED PASSPORT · Anyone who scans this toy can read the messages here." It is a privacy notice, so never label it "test".
 - **Toy hero**: arched image panel with the real puzzle artwork, toy name in Yeseva One, size line ("16 pieces, ages 3+") in Moss.
 - **Toy ID field**: label TOY ID (caps label), White input, 1.5px Forest border, monospace-free: use Lato Bold with letter-spacing for the ID. The format matches the sticker, e.g. SP-JIG-018-001. Show the sticker location hint in a Mustard-tinted note.
 - **Ownership list**: the journey as the lid's numbered "This toy belongs to 1 to 10" list. Each family fills a line (name, town, month) in order; empty lines stay as thin Moss rules. This replaces a generic timeline.

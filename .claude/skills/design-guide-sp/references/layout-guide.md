@@ -13,7 +13,7 @@ Companion to `SKILL.md`. Colours, type, logo and tokens live there; this file sa
 
 ## 1. What the three screenshots tell us
 
-**Test site (desktop hero).** Keep: a dark Forest strip on top with a bold label and one line ("FIVE-FAMILY TEST . Messages are saved online and shared with anyone who has this toy's QR code"); logo left and the brand line "Play It Forward." right, over a hairline rule; a two-column hero with the arched-top toy photo on the left and the text on the right; Yeseva One headline ("One toy carries many stories"); one short paragraph; a dark button with an arrow icon ("Add your message"); a quiet text link under it ("Hear who played before you", down arrow). Replace: the button label (the flow now starts with logging the Toy ID), and anything not from the palette.
+**Test site (desktop hero).** Keep: a dark Forest strip on top with a bold label and one line ("FIVE-FAMILY TEST . Messages are saved online and shared with anyone who has this toy's QR code"); logo left and the brand line "Play It Forward." right, over a hairline rule; a two-column hero with the arched-top toy photo on the left and the text on the right; Yeseva One headline ("One toy carries many stories"); one short paragraph; a dark button with an arrow icon ("Add your message"); a quiet text link under it ("Hear who played before you", down arrow). Replace: the "FIVE-FAMILY TEST" banner copy (now the passport banner in section 3), the button label (the flow now starts with logging the Toy ID), and anything not from the palette.
 
 **Lid sticker.** The ID format is `SP-JIG-018-001` (product line, piece count, unit). Order on the sticker: logo, "This toy belongs to", ten numbered lines in two columns (1 to 5, 6 to 10), "Add your name, then play it forward", QR code, "Follow this toy's journey" with a short paragraph, "Enter your Toy ID to begin", the web address, a TOY ID box, and "Our goal: every toy loved by 10 families." The site should repeat that order, so a person who just scanned recognises it.
 
@@ -36,7 +36,7 @@ Companion to `SKILL.md`. Colours, type, logo and tokens live there; this file sa
 
 ## 3. Page templates
 
-Family pages share one shell: **Test banner, Header (logo left, "Play It Forward." right), Main, Footer (privacy link, "Every toy has a story.")**.
+Family pages share one shell: **Passport banner ("SHARED PASSPORT · Anyone who scans this toy can read the messages here."), Header (logo left, "Play It Forward." right), Main, Footer (privacy link, "Every toy has a story.")**.
 
 **3.1 Toy page** (public, opened by the QR scan)
 ```
@@ -117,7 +117,7 @@ Grouped by job. **Core** = needed for launch; *later* = defer.
 - *Later*: staff `Breadcrumbs`, `Pagination` (use "Load more" until volume needs it).
 
 **Brand and display**
-- Core: `Logo` (three lockups, real files), `TestBanner`, `ArchedImage` (toy photo), `ToyChip` (pieces or cubes, age), `Heading` (display, title, section), `Prose`, `OwnershipList` and `OwnershipLine`, `ProgressMarks` (ten ruler ticks), `MessageCard`, `AudioPlayer` (play, waveform, duration, transcript toggle), `StatusChip` (Pending Mustard-tinted, Approved Forest, Rejected Rust), `InitialsAvatar` (Lilac fill, Ink initials), `StickerHint` (small drawing of the lid showing the ID box), `HowItWorks` (three numbered steps), `EmptyState`, `Skeleton`.
+- Core: `Logo` (three lockups, real files), `PassportBanner`, `ArchedImage` (toy photo), `ToyChip` (pieces or cubes, age), `Heading` (display, title, section), `Prose`, `OwnershipList` and `OwnershipLine`, `ProgressMarks` (ten ruler ticks), `MessageCard`, `AudioPlayer` (play, waveform, duration, transcript toggle), `StatusChip` (Pending Mustard-tinted, Approved Forest, Rejected Rust), `InitialsAvatar` (Lilac fill, Ink initials), `StickerHint` (small drawing of the lid showing the ID box), `HowItWorks` (three numbered steps), `EmptyState`, `Skeleton`.
 - *Later*: `Stat` cards for staff, `Timeline` map view of towns.
 
 **Inputs**
@@ -160,7 +160,7 @@ Mic denied and the Written fallback matter most: a parent holding a phone and a 
 
 ## 7. Build order
 
-1. Tokens and fonts, `Logo`, `PublicShell`, `TestBanner`, `Button`.
+1. Tokens and fonts, `Logo`, `PublicShell`, `PassportBanner`, `Button`.
 2. `ToyIdField`, Log this toy page, with all its error states.
 3. `ArchedImage`, `ToyChip`, Toy page.
 4. `OwnershipList`, `ProgressMarks`, `MessageCard`, Journey.
