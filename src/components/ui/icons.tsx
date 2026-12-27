@@ -67,3 +67,19 @@ export function PlayIcon(props: IconProps) {
     </Icon>
   );
 }
+
+export function MicIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4" />
+    </Icon>
+  );
+}
+
+export function StopIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M7 7h10v10H7z" fill="currentColor" />
+    </Icon>
+  );
+}

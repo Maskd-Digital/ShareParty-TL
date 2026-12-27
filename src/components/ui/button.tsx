@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { ArrowRightIcon } from "./icons";
 
-type Variant = "primary" | "secondary";
+type Variant = "primary" | "secondary" | "destructive";
 
 // Press feedback: a slight squeeze, like pressing a toy button.
 const base =
@@ -14,6 +14,7 @@ const variants: Record<Variant, string> = {
   // One primary per screen.
   primary: "bg-forest text-paper hover:bg-forest-hover",
   secondary: "border-[1.5px] border-forest text-forest hover:bg-forest/8",
+  destructive: "border-[1.5px] border-rust text-rust hover:bg-rust/10",
 };
 
 type ButtonLinkProps = {
