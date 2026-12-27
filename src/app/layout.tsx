@@ -17,6 +17,14 @@ const lato = Lato({
 export const metadata: Metadata = {
   title: "ShareParty Toy Passport",
   description: "Follow a ShareParty toy's journey from family to family.",
+  // The brand mark, dark or light to suit the browser's theme. app/favicon.ico
+  // is the fallback for browsers that don't show SVG icons.
+  icons: {
+    icon: [
+      { url: "/brand/mark-dark.svg", type: "image/svg+xml", sizes: "any", media: "(prefers-color-scheme: light)" },
+      { url: "/brand/mark-light.svg", type: "image/svg+xml", sizes: "any", media: "(prefers-color-scheme: dark)" },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
