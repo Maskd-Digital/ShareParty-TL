@@ -4,6 +4,7 @@ import { Suspense } from "react";
 
 import { RollIn } from "@/components/motion/roll-in";
 import { ProgressMarks } from "@/components/passport/progress-marks";
+import { ReviewNote } from "@/components/passport/review-note";
 import { Container } from "@/components/ui/container";
 import { ArrowLeftIcon } from "@/components/ui/icons";
 import { FAMILY_GOAL, getToyPassport, type ToyPassport } from "@/lib/data/toys";
@@ -86,6 +87,9 @@ async function PassOnContent({ params }: { params: Promise<{ code: string }> }) 
         <p className="mt-2 text-small text-moss">Our goal: every toy loved by {FAMILY_GOAL} families.</p>
         <div className="mt-4">
           <ProgressMarks count={toy.owners.length} goal={FAMILY_GOAL} />
+        </div>
+        <div className="mt-4">
+          <ReviewNote />
         </div>
       </section>
 

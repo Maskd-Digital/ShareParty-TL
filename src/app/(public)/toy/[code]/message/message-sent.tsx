@@ -49,8 +49,8 @@ export function MessageSent({ code, firstName, town, content }: MessageSentProps
         Thanks, {firstName}.
       </h2>
       <p className="mx-auto mt-4 max-w-[40ch]">
-        Your message is with our team. Once they&rsquo;ve checked it, the next family can{" "}
-        {content.kind === "voice" ? "hear" : "read"} it on the toy&rsquo;s page.
+        Your message is saved, but it won&rsquo;t show on the toy&rsquo;s page yet. Our team checks it
+        first, then the next family can {content.kind === "voice" ? "hear" : "read"} it there.
       </p>
 
       <div className="mt-6 text-left">

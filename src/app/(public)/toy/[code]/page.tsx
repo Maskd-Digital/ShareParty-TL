@@ -5,6 +5,7 @@ import { HowItWorks } from "@/components/passport/how-it-works";
 import { MessageCard } from "@/components/passport/message-card";
 import { OwnershipList } from "@/components/passport/ownership-list";
 import { ProgressMarks } from "@/components/passport/progress-marks";
+import { ReviewNote } from "@/components/passport/review-note";
 import { ScanSection } from "@/components/passport/scan-section";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -56,6 +57,9 @@ async function ToyContent({ params }: { params: Promise<{ code: string }> }) {
         }
       >
         <ProgressMarks count={toy.owners.length} goal={FAMILY_GOAL} />
+        <div className="mt-4">
+          <ReviewNote />
+        </div>
 
         <div className="mt-6">
           <OwnershipList owners={toy.owners} goal={FAMILY_GOAL} />
