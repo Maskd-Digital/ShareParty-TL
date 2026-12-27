@@ -24,8 +24,7 @@ export function OwnershipList({ owners, goal }: OwnershipListProps) {
               <p>
                 <span className="font-bold text-forest">{owner.firstName}</span>
                 <span className="text-small text-moss">
-                  {" "}
-                  · {owner.town} · {formatMonth(owner.month)}
+                  {owner.town && ` · ${owner.town}`} · {formatMonth(owner.month)}
                 </span>
               </p>
             ) : (

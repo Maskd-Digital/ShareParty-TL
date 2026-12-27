@@ -92,6 +92,29 @@ body {
   outline-offset: 2px;
 }
 
+/*
+ * Start states for the GSAP motion components (src/components/motion).
+ * Set in CSS so nothing jumps before the page hydrates; GSAP animates each
+ * to rest. With reduced motion they never apply.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion-start="hidden"] {
+    opacity: 0;
+  }
+  [data-motion-start="tilted"] {
+    transform: translateY(8px) rotate(-1.5deg);
+  }
+  [data-motion-start="empty"] {
+    transform: scaleX(0);
+  }
+  /* Strokes with pathLength="1": hidden until drawn (opacity hides the round cap's dot). */
+  [data-motion-start="undrawn"] {
+    opacity: 0;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

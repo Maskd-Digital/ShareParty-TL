@@ -8,7 +8,8 @@ A standalone site that shows a toy's journey between families. Scan the lid QR c
 src/
   app/                        Next.js App Router
     (public)/                 Public pages: approved content only
-      _landing/               Landing page, disabled and out of scope for now
+      page.tsx                Landing page: brand line and Toy ID box into the log step
+      privacy/                Privacy summary (placeholder until the full policy)
       toy/[code]/             Toy page that the QR code opens
         log/                  Enter the Toy ID to log the toy (the first log starts the journey)
         message/              Leave a message
@@ -28,7 +29,9 @@ src/
     security/                 Rate limiting and sanitising
   styles/                     Global CSS and brand tokens
 public/images/                Static images
-db/migrations/                Versioned, reversible migrations
+supabase/migrations/          Versioned migrations (Supabase CLI)
+supabase/rollbacks/           One rollback script per migration
+supabase/seed.sql             Sample toys for local development only
 scripts/qr/                   QR code and unit ID generation
 tests/e2e/                    End-to-end flow tests (unit tests sit next to the code)
 docs/decisions/               Decision records
@@ -45,7 +48,19 @@ Create `.env.local` with the Supabase project URL and publishable key (Supabase 
 ```sh
 NEXT_PUBLIC_SUPABASE_URL=...
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=...
+SUPABASE_SECRET_KEY=...   # server only: the data layer reads and writes the toy tables with it
 ```
+
+### Database
+
+The toy tables (`toy_types`, `toys`, `toy_logs`) have Row Level Security on and no public policies: only this server, using the secret key, can read or write them. To apply the migrations to the linked project:
+
+```sh
+supabase link --project-ref <ref>
+supabase db push                 # applies supabase/migrations
+```
+
+To undo a migration, run its script in `supabase/rollbacks/`. `supabase/seed.sql` holds the two sample toys (`/toy/k7m2xq`, `/toy/p4d9wn`); run it on development databases only.
 
 ```sh
 npm install        # install dependencies
@@ -55,4 +70,4 @@ npm run typecheck  # generate route types, then tsc --noEmit
 npm run build      # production build
 npm start          # serve the production build
 ```
-Not set up yet: tests and db migrate (no test runner or database chosen).
+Not set up yet: tests (no test runner chosen).

@@ -2,17 +2,15 @@ import "server-only";
 
 import { cacheLife, cacheTag } from "next/cache";
 
+import { createAdminClient } from "@/lib/supabase/admin";
 import { isToyCode } from "@/lib/validation/toy";
 
-import { SAMPLE_TOYS } from "./sample-toys";
-
-/** Every toy aims to be loved by this many families (from the lid). */
-export const FAMILY_GOAL = 10;
+export { FAMILY_GOAL } from "@/lib/passport";
 
 /** A family that logged the toy. First name only, never contact details. */
 export type Owner = {
   firstName: string;
-  town: string;
+  town: string | null; // optional when logging
   month: string; // YYYY-MM
 };
 
@@ -32,8 +30,17 @@ export type ToyPassport = {
   story: string;
   image?: { src: string; alt: string };
   owners: Owner[]; // oldest first
-  messages: Message[]; // newest first
+  messages: Message[]; // newest first, at most LATEST_MESSAGES
 };
+
+/** The toy page shows the newest few; the journey page will page through all. */
+const LATEST_MESSAGES = 10;
+
+// Exactly the columns the toy page needs; toy_id (the private Toy ID) is never selected.
+const TOY_SELECT =
+  "toy_types!inner(name, kind, pieces, age_min, id_prefix, story, image_path, image_alt)," +
+  "toy_logs(first_name, town, logged_at, status)," +
+  "messages(id, first_name, town, body, created_at, status)";
 
 /** Looks up a toy by the code in its QR link. Returns null if unknown. */
 export async function getToyPassport(code: string): Promise<ToyPassport | null> {
@@ -43,6 +50,113 @@ export async function getToyPassport(code: string): Promise<ToyPassport | null> 
 
   if (!isToyCode(code)) return null;
 
-  // Sample data until the Supabase tables exist.
-  return SAMPLE_TOYS[code] ?? null;
+  const { data, error } = await createAdminClient()
+    .from("toys")
+    .select(TOY_SELECT)
+    .eq("qr_code", code)
+    // Public pages show approved families and messages only.
+    .eq("toy_logs.status", "approved")
+    .eq("messages.status", "approved")
+    .order("logged_at", { referencedTable: "toy_logs", ascending: true })
+    .order("created_at", { referencedTable: "messages", ascending: false })
+    .limit(LATEST_MESSAGES, { referencedTable: "messages" })
+    .maybeSingle();
+
+  if (error) throw new Error(`Toy lookup failed: ${error.code}`);
+  if (!data) return null;
+
+  return toPassport(data);
+}
+
+/**
+ * Finds the QR link code for a Toy ID, or null if no toy has that ID.
+ * Not cached: every attempt should reach the rate limiter and the lookup.
+ */
+export async function findToyCodeById(toyId: string): Promise<string | null> {
+  const { data, error } = await createAdminClient()
+    .from("toys")
+    .select("qr_code")
+    .eq("toy_id", toyId)
+    .maybeSingle();
+
+  if (error) throw new Error(`Toy ID lookup failed: ${error.code}`);
+  return typeof data?.qr_code === "string" ? data.qr_code : null;
+}
+
+export type NewLog = {
+  code: string; // from the QR link
+  toyId: string; // typed from the sticker, already validated
+  firstName: string;
+  town: string | null;
+  passHash: string; // hash of the message pass this log issues
+};
+
+/**
+ * Adds a family to a toy's journey, waiting for staff review. Returns their
+ * place (1 for the first family) and the log's id, or null if the Toy ID
+ * isn't this toy's.
+ */
+export async function logToy({ code, toyId, firstName, town, passHash }: NewLog): Promise<{
+  place: number;
+  logId: number;
+} | null> {
+  const { data, error } = await createAdminClient().rpc("log_toy", {
+    p_qr_code: code,
+    p_toy_id: toyId,
+    p_first_name: firstName,
+    p_town: town ?? "",
+    p_token_hash: passHash,
+  });
+
+  if (error) throw new Error(`Logging a toy failed: ${error.code}`);
+  const row: unknown = Array.isArray(data) ? data[0] : null;
+  if (!row || typeof row !== "object") return null;
+
+  const { place, log_id: logId } = row as { place: unknown; log_id: unknown };
+  return typeof place === "number" && typeof logId === "number" ? { place, logId } : null;
+}
+
+// Rows arrive untyped from PostgREST; check the shape before trusting it.
+function toPassport(row: unknown): ToyPassport {
+  const r = row as {
+    toy_types: {
+      name: string;
+      kind: "jigsaw" | "cubes";
+      pieces: number;
+      age_min: number;
+      id_prefix: string;
+      story: string;
+      image_path: string | null;
+      image_alt: string | null;
+    };
+    toy_logs: { first_name: string; town: string | null; logged_at: string }[];
+    messages: { id: number; first_name: string; town: string | null; body: string; created_at: string }[];
+  };
+  const type = r.toy_types;
+
+  if (!type || typeof type.name !== "string" || !Array.isArray(r.toy_logs) || !Array.isArray(r.messages)) {
+    throw new Error("Toy row has an unexpected shape");
+  }
+
+  return {
+    name: type.name,
+    kind: type.kind === "cubes" ? "cubes" : "jigsaw",
+    pieces: type.pieces,
+    ageMin: type.age_min,
+    idPrefix: type.id_prefix,
+    story: type.story,
+    image: type.image_path && type.image_alt ? { src: type.image_path, alt: type.image_alt } : undefined,
+    owners: r.toy_logs.map((log) => ({
+      firstName: log.first_name,
+      town: log.town,
+      month: log.logged_at.slice(0, 7),
+    })),
+    messages: r.messages.map((message) => ({
+      id: String(message.id),
+      firstName: message.first_name,
+      town: message.town,
+      month: message.created_at.slice(0, 7),
+      text: message.body,
+    })),
+  };
 }

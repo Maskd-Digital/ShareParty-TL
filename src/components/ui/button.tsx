@@ -4,9 +4,11 @@ import { ArrowRightIcon } from "./icons";
 
 type Variant = "primary" | "secondary";
 
+// Press feedback: a slight squeeze, like pressing a toy button.
 const base =
-  "inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-sp px-6 font-bold " +
-  "transition-colors duration-150 ease-out disabled:cursor-wait sm:w-auto";
+  "group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-sp px-6 font-bold " +
+  "transition-[color,background-color,transform] duration-150 ease-out active:scale-[0.97] " +
+  "disabled:cursor-wait disabled:active:scale-100 sm:w-auto";
 
 const variants: Record<Variant, string> = {
   // One primary per screen.
@@ -26,7 +28,9 @@ export function ButtonLink({ href, variant = "primary", arrow = false, children 
   return (
     <Link href={href} className={`${base} ${variants[variant]}`}>
       {children}
-      {arrow && <ArrowRightIcon />}
+      {arrow && (
+        <ArrowRightIcon className="size-5 transition-transform duration-150 ease-out group-hover:translate-x-1" />
+      )}
     </Link>
   );
 }

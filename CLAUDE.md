@@ -4,7 +4,7 @@
 A standalone "toy passport" site for ShareParty, a toy company with about 500 toy types whose toys are passed between families. Each toy carries a lid sticker with a QR code and a printed Toy ID. The site shows the toy's journey and the owners' messages. It is built by Mask'd Studio.
 
 - **Scope:** the passport site only. The Shopify store is separate and there is no Shopify integration or development.
-- **Landing page (`/`):** out of scope for now. The built page is parked in `src/app/(public)/_landing/` and not routed; families enter through the QR link `/toy/[code]`.
+- **Entry points:** the QR link `/toy/[code]`, and the landing page `/` for people who type the web address (Toy ID box that opens the log step).
 - **Plan:** 224 h = 2 developers x 14 working days x 8 h.
 - **Workstreams:** discovery and data model, backend/DB/API, QR and unit-ID pipeline, passport page and timeline, pass-on flow, moderation dashboard, hosting, QA/security/privacy, launch and training.
 
@@ -20,12 +20,15 @@ A standalone "toy passport" site for ShareParty, a toy company with about 500 to
 - Next.js (App Router), TypeScript strict, Node 20.9+. Follow the `nextjs-engineering` skill.
 - UI work: follow the `design-guide-sp` skill (Forest #18423B, Mustard #E1AD53, Paper #F5F5ED, Yeseva One headings, Lato body). No generic UI-kit look: use headless primitives with brand tokens.
 - Before using a Next.js API you are unsure about, read `node_modules/next/dist/docs/`.
-- Database and auth: Supabase (Postgres, Supabase Auth for staff). Clients are in `src/lib/supabase/` (`server.ts` for server code, `client.ts` for Client Components); `src/proxy.ts` refreshes sessions on `/staff` routes only. Protect every table with Row Level Security: the publishable key is public.
+- Database and auth: Supabase (Postgres, Supabase Auth for staff). Clients are in `src/lib/supabase/` (`server.ts` for server code, `client.ts` for Client Components); `src/proxy.ts` refreshes sessions on `/staff` routes only. Protect every table with Row Level Security: the publishable key is public. Family-facing data (toys, logs) is read and written only by the server through `src/lib/supabase/admin.ts` (secret key, `SUPABASE_SECRET_KEY`); those tables have RLS on and no public policies. Migrations live in `supabase/migrations/`, each with a rollback in `supabase/rollbacks/`.
 - Hosting: not confirmed. Ask before choosing.
+- Motion: GSAP (`gsap`, `@gsap/react`). Import from `src/lib/motion/gsap.ts` and use its `MOTION` tokens; reusable pieces live in `src/components/motion/`. Start states are set in CSS (`data-motion-start` in `globals.css`), so nothing is hidden before hydration. The family pages have a doodle background (`DoodleBackground` in the public layout): line doodles of the brand mark's motifs that draw themselves once, then drift slowly, never linked to scroll. Keep to the design guide: eased, no bounce or confetti, and nothing moves under reduced motion.
 
 ## Domain rules
 - Toy ID is the key for logging a toy. Validate its format and existence on the server, rate-limit attempts, and never reveal whether other IDs exist.
 - Messages are untrusted user content: sanitise, length-limit, and keep them hidden until approved.
+- Posting a message needs proof of the toy: either the one-time message pass a successful log issues (httpOnly cookie scoped to the toy, hash stored on the log for 24 hours, spent on use; `src/lib/security/message-pass.ts`) or the Toy ID again. Messages are written only until the client confirms audio; `messages.kind` leaves room for voice.
+- Family names from logs are also held for review: public pages show approved logs only.
 - Journey data is personal. Show first names or initials only, never addresses or contact details. Collect the minimum, and check Sri Lanka PDPA and any other market's rules before launch.
 - Public pages show approved content only. Staff pages require authentication and role checks on every action.
 
@@ -54,8 +57,9 @@ npm run lint       # ESLint
 npm run typecheck  # generate route types, then tsc --noEmit
 npm run build      # production build
 npm start          # serve the production build
+supabase db push   # apply supabase/migrations to the linked project
 ```
-Not set up yet: tests and db migrate (no test runner or database chosen).
+Not set up yet: tests (no test runner chosen).
 
 ## Open items
 Confirm with the client: moderation SLA, audio recording yes or no, Toy ID format and the number of units, languages (English, Sinhala, Tamil), data retention, and the domain and hosting.

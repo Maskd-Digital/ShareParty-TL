@@ -10,8 +10,8 @@ type ScanSectionProps = {
 };
 
 /**
- * The scan block. Used on the toy page (scan another toy); also built for
- * the landing page, which is disabled for now (app/(public)/_landing).
+ * The scan block, used on the toy page to open another toy. Variant
+ * "primary" is for a page where scanning is the main action.
  */
 export function ScanSection({ title, intro, buttonLabel, variant }: ScanSectionProps) {
   return (
