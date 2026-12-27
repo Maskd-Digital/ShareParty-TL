@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { findToyCodeById } from "@/lib/data/toys";
 import { takeAttempt } from "@/lib/security/rate-limit";
 import { TOY_ID_ATTEMPTS, TOY_ID_WINDOW_MS, visitorKey } from "@/lib/security/visitor";
-import { parseToyId } from "@/lib/validation/toy-id";
+import { parseToyId, TOY_ID_FORMAT_ERROR } from "@/lib/validation/toy-id";
 
 export type ToyIdState = {
   error?: string;
@@ -19,7 +19,7 @@ export async function openLogStep(_prev: ToyIdState, formData: FormData): Promis
 
   const toyId = parseToyId(value);
   if (!toyId) {
-    return { value, error: "That doesn't look like a Toy ID. It has four parts, like SP-JIG-016-001." };
+    return { value, error: TOY_ID_FORMAT_ERROR };
   }
 
   // Count every well-formed try, found or not.

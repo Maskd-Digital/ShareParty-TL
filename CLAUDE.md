@@ -25,6 +25,7 @@ A standalone "toy passport" site for ShareParty, a toy company with about 500 to
 - Motion: GSAP (`gsap`, `@gsap/react`). Import from `src/lib/motion/gsap.ts` and use its `MOTION` tokens; reusable pieces live in `src/components/motion/`. Start states are set in CSS (`data-motion-start` in `globals.css`), so nothing is hidden before hydration. The family pages have a doodle background (`DoodleBackground` in the public layout): line doodles of the brand mark's motifs that draw themselves once, then drift slowly, never linked to scroll. Keep to the design guide: eased, no bounce or confetti, and nothing moves under reduced motion.
 
 ## Domain rules
+- The Toy ID is the unit's six-character unique ID (e.g. K7M4XP; no 0, 1, I, L or O), never the SKU, which all units of a product share. Real Toy IDs stay out of git (`scripts/toys/build-import.mjs` turns the unit list into import SQL).
 - Toy ID is the key for logging a toy. Validate its format and existence on the server, rate-limit attempts, and never reveal whether other IDs exist.
 - Messages are untrusted user content: sanitise, length-limit, and keep them hidden until approved.
 - Posting a message needs proof of the toy: either the one-time message pass a successful log issues (httpOnly cookie scoped to the toy, hash stored on the log for 24 hours, spent on use; `src/lib/security/message-pass.ts`) or the Toy ID again. Messages are written only until the client confirms audio; `messages.kind` leaves room for voice.
@@ -62,4 +63,4 @@ supabase db push   # apply supabase/migrations to the linked project
 Not set up yet: tests (no test runner chosen).
 
 ## Open items
-Confirm with the client: moderation SLA, audio recording yes or no, Toy ID format and the number of units, languages (English, Sinhala, Tamil), data retention, and the domain and hosting.
+Confirm with the client: moderation SLA, audio recording yes or no, ages and names of the 48, 100 and cube toys, languages (English, Sinhala, Tamil), data retention, and the domain and hosting.

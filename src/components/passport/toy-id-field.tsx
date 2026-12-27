@@ -4,7 +4,7 @@ import { useRef } from "react";
 
 import { AlertIcon } from "@/components/ui/icons";
 import { useShake } from "@/lib/motion/use-shake";
-import { formatToyId } from "@/lib/validation/toy-id";
+import { EXAMPLE_TOY_ID, formatToyId } from "@/lib/validation/toy-id";
 
 type ToyIdFieldProps = {
   value: string;
@@ -27,7 +27,7 @@ export function ToyIdField({ value, onChange, error, errorKey, inputRef }: ToyId
       </label>
       <p id="toy-id-hint" className="mt-1 text-small text-moss">
         Printed on the sticker inside the lid, like{" "}
-        <span className="whitespace-nowrap">SP-JIG-016-001</span>.
+        <span className="whitespace-nowrap">{EXAMPLE_TOY_ID}</span>.
       </p>
 
       <div ref={shakeRef}>

@@ -1,25 +1,20 @@
-// Toy ID as printed on the lid sticker: SP-JIG-016-001
-// (brand, product line, piece count, unit number).
-const TOY_ID = /^SP-[A-Z]{3}-\d{3}-\d{3}$/;
+// Toy ID as printed on the lid sticker: the unit's own unique ID, six letters
+// and digits without the look-alikes 0, 1, I, L and O. It is not the SKU
+// (SP-JIG-016-001), which every unit of a product shares.
+const TOY_ID_LENGTH = 6;
+const TOY_ID = /^[2-9A-HJKMNP-Z]{6}$/;
 
-// Where the hyphens go once the ID is typed without them.
-const GROUPS = [2, 3, 3, 3];
+/** A made-up ID for hints and drawings; it belongs to no toy. */
+export const EXAMPLE_TOY_ID = "K7M4XP";
+
+export const TOY_ID_FORMAT_ERROR = `That doesn't look like a Toy ID. It has six letters and numbers, like ${EXAMPLE_TOY_ID}.`;
 
 /**
- * Tidies what a family types or pastes: uppercase, hyphens in the right
- * places, extra characters dropped. "sp jig016 001" -> "SP-JIG-016-001"
+ * Tidies what a family types or pastes: uppercase, extra characters dropped.
+ * "k7m 4xp" -> "K7M4XP"
  */
 export function formatToyId(raw: string): string {
-  const chars = raw.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 11);
-
-  const parts: string[] = [];
-  let i = 0;
-  for (const size of GROUPS) {
-    if (i >= chars.length) break;
-    parts.push(chars.slice(i, i + size));
-    i += size;
-  }
-  return parts.join("-");
+  return raw.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, TOY_ID_LENGTH);
 }
 
 /** Returns the formatted Toy ID if it has the sticker's shape, else null. */

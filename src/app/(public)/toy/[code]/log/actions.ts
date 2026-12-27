@@ -6,7 +6,7 @@ import { canAttempt, takeAttempt } from "@/lib/security/rate-limit";
 import { TOY_ID_ATTEMPTS, TOY_ID_WINDOW_MS, visitorKey } from "@/lib/security/visitor";
 import { parseFirstName, parseTown } from "@/lib/validation/family";
 import { isToyCode } from "@/lib/validation/toy";
-import { parseToyId } from "@/lib/validation/toy-id";
+import { parseToyId, TOY_ID_FORMAT_ERROR } from "@/lib/validation/toy-id";
 
 export type LogField = "toyId" | "firstName" | "town" | "consent";
 
@@ -49,7 +49,7 @@ export async function logToyAction(code: string, _prev: LogState, formData: Form
   const firstName = parseFirstName(values.firstName);
   const town = parseTown(values.town);
   const errors: Partial<Record<LogField, string>> = {};
-  if (!toyId) errors.toyId = "That doesn't look like a Toy ID. It has four parts, like SP-JIG-016-001.";
+  if (!toyId) errors.toyId = TOY_ID_FORMAT_ERROR;
   if (!firstName) errors.firstName = "Add a first name, using letters only.";
   if (town === null) errors.town = "Use letters only for the town, or leave it empty.";
   if (formData.get("consent") !== "yes") errors.consent = "Tick the box so we can show your name on the toy's page.";

@@ -101,7 +101,7 @@ Build these from the toy and its lid sticker, they are what makes the site recog
 
 - **Passport banner**: Forest strip, Paper text, 12px bold caps label plus one line, on every family page: "SHARED PASSPORT · Anyone who scans this toy can read the messages here." It is a privacy notice, so never label it "test".
 - **Toy hero**: arched image panel with the real puzzle artwork, toy name in Yeseva One, size line ("16 pieces, ages 3+") in Moss.
-- **Toy ID field**: label TOY ID (caps label), White input, 1.5px Forest border, monospace-free: use Lato Bold with letter-spacing for the ID. The format matches the sticker, e.g. SP-JIG-018-001. Show the sticker location hint in a Mustard-tinted note.
+- **Toy ID field**: label TOY ID (caps label), White input, 1.5px Forest border, monospace-free: use Lato Bold with letter-spacing for the ID. The format matches the sticker, six letters and numbers, e.g. K7M4XP (not the SKU). Show the sticker location hint in a Mustard-tinted note.
 - **Ownership list**: the journey as the lid's numbered "This toy belongs to 1 to 10" list. Each family fills a line (name, town, month) in order; empty lines stay as thin Moss rules. This replaces a generic timeline.
 - **Progress marks**: ten dots or ruler ticks (echo the logo's ruler base), filled Forest for logged families, outlined for the rest. Caption "3 of 10 families so far".
 - **Message card**: White card, 1px border, family name and place in Lato Bold, message in Lato. Voice message shows a play button, a simple waveform in Moss and the duration. Pending messages carry a Mustard "Waiting for review" chip.

@@ -15,7 +15,7 @@ Companion to `SKILL.md`. Colours, type, logo and tokens live there; this file sa
 
 **Test site (desktop hero).** Keep: a dark Forest strip on top with a bold label and one line ("FIVE-FAMILY TEST . Messages are saved online and shared with anyone who has this toy's QR code"); logo left and the brand line "Play It Forward." right, over a hairline rule; a two-column hero with the arched-top toy photo on the left and the text on the right; Yeseva One headline ("One toy carries many stories"); one short paragraph; a dark button with an arrow icon ("Add your message"); a quiet text link under it ("Hear who played before you", down arrow). Replace: the "FIVE-FAMILY TEST" banner copy (now the passport banner in section 3), the button label (the flow now starts with logging the Toy ID), and anything not from the palette.
 
-**Lid sticker.** The ID format is `SP-JIG-018-001` (product line, piece count, unit). Order on the sticker: logo, "This toy belongs to", ten numbered lines in two columns (1 to 5, 6 to 10), "Add your name, then play it forward", QR code, "Follow this toy's journey" with a short paragraph, "Enter your Toy ID to begin", the web address, a TOY ID box, and "Our goal: every toy loved by 10 families." The site should repeat that order, so a person who just scanned recognises it.
+**Lid sticker.** The Toy ID is a unique six-character code per unit, e.g. `K7M4XP`; `SP-JIG-018-001` is the SKU, shared by every unit of a product. Order on the sticker: logo, "This toy belongs to", ten numbered lines in two columns (1 to 5, 6 to 10), "Add your name, then play it forward", QR code, "Follow this toy's journey" with a short paragraph, "Enter your Toy ID to begin", the web address, a TOY ID box, and "Our goal: every toy loved by 10 families." The site should repeat that order, so a person who just scanned recognises it.
 
 **Assortment sheet.** Each toy is shown with its name, a piece count and age line ("16 pieces . Ages 3+"), and its ID. Toy types seen: wooden jigsaw puzzles (16, 30, 48 and 100 pieces) and a wooden cube puzzle (9 cubes, 6 pictures). The toy page must therefore show a piece or cube count, an age badge and the ID prefix; the data model needs `kind` (jigsaw or cubes), `pieces`, `age_min`.
 
@@ -121,7 +121,7 @@ Grouped by job. **Core** = needed for launch; *later* = defer.
 - *Later*: `Stat` cards for staff, `Timeline` map view of towns.
 
 **Inputs**
-- Core: `Button` (primary, secondary, quiet link-button, destructive outline, icon-only with label), `TextField`, `ToyIdField` (uppercase, auto-hyphen, paste-friendly, error state), `TextArea` with counter, `SegmentedToggle` (Voice, Written), `Checkbox` (consent), `Recorder` (idle, recording, review, uploading), `SearchField` (staff).
+- Core: `Button` (primary, secondary, quiet link-button, destructive outline, icon-only with label), `TextField`, `ToyIdField` (uppercase, six characters, paste-friendly, error state), `TextArea` with counter, `SegmentedToggle` (Voice, Written), `Checkbox` (consent), `Recorder` (idle, recording, review, uploading), `SearchField` (staff).
 - *Later*: `Select` (staff filters beyond tabs), `DateRange`.
 
 **Feedback and overlays**

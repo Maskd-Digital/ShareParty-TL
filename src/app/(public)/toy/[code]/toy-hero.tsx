@@ -25,7 +25,7 @@ export function ToyHero({ code, toy }: ToyHeroProps) {
         <div className="flex flex-wrap items-center gap-3">
           <ToyBlocks />
           <ToyChip kind={toy.kind} pieces={toy.pieces} ageMin={toy.ageMin} />
-          <span className="caps-label text-moss">{toy.idPrefix}</span>
+          <span className="caps-label text-moss">{toy.sku}</span>
         </div>
 
         <h1 className="mt-4 font-display text-display text-forest">{toy.name}</h1>

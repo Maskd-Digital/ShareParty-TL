@@ -25,8 +25,8 @@ export type ToyPassport = {
   name: string;
   kind: "jigsaw" | "cubes";
   pieces: number;
-  ageMin: number;
-  idPrefix: string; // e.g. SP-JIG-016; the full Toy ID stays private
+  ageMin: number | null; // null until confirmed
+  sku: string; // the product, e.g. SP-JIG-016-001; the Toy ID stays private
   story: string;
   image?: { src: string; alt: string };
   owners: Owner[]; // oldest first
@@ -38,7 +38,7 @@ const LATEST_MESSAGES = 10;
 
 // Exactly the columns the toy page needs; toy_id (the private Toy ID) is never selected.
 const TOY_SELECT =
-  "toy_types!inner(name, kind, pieces, age_min, id_prefix, story, image_path, image_alt)," +
+  "toy_types!inner(name, kind, pieces, age_min, sku, story, image_path, image_alt)," +
   "toy_logs(first_name, town, logged_at, status)," +
   "messages(id, first_name, town, body, created_at, status)";
 
@@ -123,8 +123,8 @@ function toPassport(row: unknown): ToyPassport {
       name: string;
       kind: "jigsaw" | "cubes";
       pieces: number;
-      age_min: number;
-      id_prefix: string;
+      age_min: number | null;
+      sku: string;
       story: string;
       image_path: string | null;
       image_alt: string | null;
@@ -143,7 +143,7 @@ function toPassport(row: unknown): ToyPassport {
     kind: type.kind === "cubes" ? "cubes" : "jigsaw",
     pieces: type.pieces,
     ageMin: type.age_min,
-    idPrefix: type.id_prefix,
+    sku: type.sku,
     story: type.story,
     image: type.image_path && type.image_alt ? { src: type.image_path, alt: type.image_alt } : undefined,
     owners: r.toy_logs.map((log) => ({

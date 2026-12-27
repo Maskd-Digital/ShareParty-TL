@@ -4,11 +4,10 @@ import { DrawLine, SPARKLE } from "@/components/motion/doodles";
 import type { StoryScene } from "@/components/motion/intro-story";
 import { PassOnArt, playPassOn } from "@/components/motion/pass-on-art";
 import { MOTION } from "@/lib/motion/gsap";
+import { EXAMPLE_TOY_ID } from "@/lib/validation/toy-id";
 
 // Doodle scenes for the log step's intro story. Every scene is drawn on a
 // 240 x 150 board in the background doodles' style: Forest lines, soft fills.
-
-const EXAMPLE_ID = "SP-JIG-016-001";
 
 /** The shared board: same stroke style for every scene. */
 function Board({ children }: { children: React.ReactNode }) {
@@ -63,7 +62,7 @@ function StickerVisual() {
       </text>
       <DrawLine d="M46 94h148v26H46z" />
       <text x="56" y="111" fontSize="11" fontWeight="700" letterSpacing="1.2" className="fill-ink stroke-none">
-        {EXAMPLE_ID.split("").map((char, i) => (
+        {EXAMPLE_TOY_ID.split("").map((char, i) => (
           <tspan key={i} data-char data-motion-start="hidden">
             {char}
           </tspan>

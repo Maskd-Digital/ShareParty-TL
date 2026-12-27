@@ -32,6 +32,7 @@ public/images/                Static images
 supabase/migrations/          Versioned migrations (Supabase CLI)
 supabase/rollbacks/           One rollback script per migration
 supabase/seed.sql             Sample toys for local development only
+scripts/toys/                 Turns the client's unit list into the import SQL
 scripts/qr/                   QR code and unit ID generation
 tests/e2e/                    End-to-end flow tests (unit tests sit next to the code)
 docs/decisions/               Decision records
@@ -60,7 +61,16 @@ supabase link --project-ref <ref>
 supabase db push                 # applies supabase/migrations
 ```
 
-To undo a migration, run its script in `supabase/rollbacks/`. `supabase/seed.sql` holds the two sample toys (`/toy/k7m2xq`, `/toy/p4d9wn`); run it on development databases only.
+Then load the units. Each has a six-character unique ID, the Toy ID families type; the SKU only names the product. The unit list and the generated SQL hold real Toy IDs, so both are git-ignored:
+
+```sh
+mkdir -p supabase/imports
+node scripts/toys/build-import.mjs SKU_ITEMLIST.csv > supabase/imports/toys.sql
+```
+
+Run the generated file once in the Supabase SQL editor or with `psql`. It is one transaction, gives every unit a random QR code, and skips units that already exist.
+
+To undo a migration, run its script in `supabase/rollbacks/`. `supabase/seed.sql` holds the two sample toys (`/toy/k7m2xq` with Toy ID TESTA2, `/toy/p4d9wn` with TESTB2); run it on development databases only.
 
 ```sh
 npm install        # install dependencies

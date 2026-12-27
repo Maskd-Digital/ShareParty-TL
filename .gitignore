@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# real Toy IDs: they prove a family has the toy
+/SKU_ITEMLIST.csv
+/supabase/imports/

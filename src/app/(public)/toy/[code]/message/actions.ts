@@ -7,7 +7,7 @@ import { TOY_ID_ATTEMPTS, TOY_ID_WINDOW_MS, visitorKey } from "@/lib/security/vi
 import { parseFirstName, parseTown } from "@/lib/validation/family";
 import { checkMessage, MESSAGE_MAX } from "@/lib/validation/message";
 import { isToyCode } from "@/lib/validation/toy";
-import { parseToyId } from "@/lib/validation/toy-id";
+import { parseToyId, TOY_ID_FORMAT_ERROR } from "@/lib/validation/toy-id";
 
 export type MessageField = "toyId" | "firstName" | "town" | "body" | "consent";
 
@@ -84,7 +84,7 @@ export async function postMessageAction(code: string, _prev: MessageState, formD
   const toyId = parseToyId(values.toyId);
   const firstName = parseFirstName(values.firstName);
   const town = parseTown(values.town);
-  if (!toyId) errors.toyId = "That doesn't look like a Toy ID. It has four parts, like SP-JIG-016-001.";
+  if (!toyId) errors.toyId = TOY_ID_FORMAT_ERROR;
   if (!firstName) errors.firstName = "Add a first name, using letters only.";
   if (town === null) errors.town = "Use letters only for the town, or leave it empty.";
   if (!toyId || !firstName || town === null || !message.ok || errors.consent) return editing(true, errors);
